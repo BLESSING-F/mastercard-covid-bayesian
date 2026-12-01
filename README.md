@@ -121,17 +121,17 @@ The script reads `Mastercard_stock_history.csv` from the **working directory**, 
 ```bash
 git clone https://github.com/BLESSING-F/mastercard-covid-bayesian.git
 cd mastercard-covid-bayesian/data
-Rscript ../Group5_Analysis.R
+Rscript ../mastercard_drop_analysis.R
 ```
 
 Or from an R console started in the repository folder:
 
 ```r
 setwd("data")
-source("../Group5_Analysis.R")
+source("../mastercard_drop_analysis.R")
 ```
 
-In RStudio, use *Session → Set Working Directory → Choose Directory…*, pick `data/`, then run `source("../Group5_Analysis.R")`. *"To Source File Location"* won't work here, because the script and the CSV are in different folders. If the working directory is wrong, the script stops with a message saying so.
+In RStudio, use *Session → Set Working Directory → Choose Directory…*, pick `data/`, then run `source("../mastercard_drop_analysis.R")`. *"To Source File Location"* won't work here, because the script and the CSV are in different folders. If the working directory is wrong, the script stops with a message saying so.
 
 To also save the five figures, set `save_figures <- TRUE` in Part 0. The PNGs are written to the working directory (`data/`); the copies in `figures/` came from such a run. When you run with `Rscript`, R also writes an `Rplots.pdf` there. Both are gitignored.
 
@@ -148,12 +148,12 @@ mastercard-covid-bayesian/
 ├── README.md
 ├── LICENSE                       # MIT for code; the data stays CC0
 ├── .gitignore
-├── Group5_Analysis.R             # the full analysis, as submitted (Parts 0–9)
+├── mastercard_drop_analysis.R    # the full analysis, as submitted (Parts 0–9)
 ├── data/
 │   └── Mastercard_stock_history.csv
 ├── figures/                      # the 5 figures produced by the script
 ├── slides/
-│   └── Group5_presentation.pdf   # 18-slide final presentation
+│   └── mastercard_covid_drops_slides.pdf   # 18-slide final presentation
 └── docs/
     └── course_README.txt         # the original README submitted with the course project
 ```
@@ -166,11 +166,11 @@ Shamshimetova Feruza: sole author of the analysis, code, figures and slides.
 
 Submitted as the Group 5 final project in SDS 207 Applied Bayesian Statistics (SDU, 2026). The names on the slides are the group as registered for the course; all work in this repository is mine.
 
-[`docs/course_README.txt`](docs/course_README.txt) is the original README submitted with the course project. It, `Group5_Analysis.R` and `slides/Group5_presentation.pdf` are kept exactly as submitted.
+[`docs/course_README.txt`](docs/course_README.txt) is the original README submitted with the course project. It, `mastercard_drop_analysis.R` and `slides/mastercard_covid_drops_slides.pdf` are kept exactly as submitted; the script and slides were only renamed (from `Group5_Analysis.R` and `Group5_presentation.pdf`, the names the course README uses).
 
 ## AI use
 
-Claude was used to help plan the analysis and debug code. I chose the research question, dataset, threshold, priors and analysis choices, reproduced every result by running Group5_Analysis.R, and understand all of the code.
+Claude was used to help plan the analysis and debug code. I chose the research question, dataset, threshold, priors and analysis choices, reproduced every result by running mastercard_drop_analysis.R, and understand all of the code.
 
 ## License
 
