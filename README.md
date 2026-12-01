@@ -152,8 +152,6 @@ mastercard-covid-bayesian/
 ├── data/
 │   └── Mastercard_stock_history.csv
 ├── figures/                      # the 5 figures produced by the script
-├── slides/
-│   └── mastercard_covid_drops_slides.pdf   # 18-slide final presentation
 └── docs/
     └── course_README.txt         # the original README submitted with the course project
 ```
@@ -166,7 +164,7 @@ Shamshimetova Feruza: sole author of the analysis, code, figures and slides.
 
 Submitted as the Group 5 final project in SDS 207 Applied Bayesian Statistics (SDU, 2026). The names on the slides are the group as registered for the course; all work in this repository is mine.
 
-[`docs/course_README.txt`](docs/course_README.txt) is the original README submitted with the course project. It, `mastercard_drop_analysis.R` and `slides/mastercard_covid_drops_slides.pdf` are kept exactly as submitted; the script and slides were only renamed (from `Group5_Analysis.R` and `Group5_presentation.pdf`, the names the course README uses).
+[`docs/course_README.txt`](docs/course_README.txt) is the original README submitted with the course project. It and `mastercard_drop_analysis.R` are kept exactly as submitted; the script was only renamed (from `Group5_Analysis.R`, the name the course README uses). The presentation slides are not included in this repository.
 
 ## AI use
 

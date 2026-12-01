@@ -23,7 +23,7 @@ SOFTWARE.
 ---
 
 This license covers the code (mastercard_drop_analysis.R) and the author's own materials
-(figures, slides, documentation). The data file data/Mastercard_stock_history.csv
+(figures, documentation). The data file data/Mastercard_stock_history.csv
 is not covered by it: it comes from Kaggle ("MasterCard Stock Data - Latest and
 Updated" by Kalilur Rahman) and remains under its original CC0 1.0 Public Domain
 Dedication: https://creativecommons.org/publicdomain/zero/1.0/
