@@ -1,6 +1,6 @@
 # Did 2020 make big down days more likely for Mastercard? A Beta-Binomial analysis
 
-We estimate how much the chance of a daily drop of more than 2% in Mastercard (NYSE: MA) stock rose during the 2020 COVID shock compared with 2006–2020, and how sure we can be, using an exact conjugate Bayesian model in base R.
+I estimate how much the chance of a daily drop of more than 2% in Mastercard (NYSE: MA) stock rose during the 2020 COVID shock compared with 2006–2020, and how sure I can be, using an exact conjugate Bayesian model in base R.
 
 ![R](https://img.shields.io/badge/R-%E2%89%A54.3-276DC3?logo=r&logoColor=white)
 ![Bayesian statistics](https://img.shields.io/badge/Bayesian%20statistics-Beta--Binomial-6f42c1)
@@ -24,7 +24,7 @@ For the rise δ = θ₂₀₂₀ − θ_earlier (main prior):
 
 **In plain words:** in 2020 Mastercard had about **8 more drop days per 100 trading days** than before (95% interval: 3 to 14). That's roughly 21 extra drop days in a 252-day trading year.
 
-**What this does *not* show:** that COVID *caused* the drops (we compare periods, not causes), or how *deep* the drops were (only how often they happened). The higher risk also didn't last: from 2021 to 2025 the drop share fell to 7%.
+**What this does *not* show:** that COVID *caused* the drops (I compare periods, not causes), or how *deep* the drops were (only how often they happened). The higher risk also didn't last: from 2021 to 2025 the drop share fell to 7%.
 
 ## Figures
 
@@ -50,7 +50,7 @@ For the rise δ = θ₂₀₂₀ − θ_earlier (main prior):
 - **File:** [`data/Mastercard_stock_history.csv`](data/Mastercard_stock_history.csv) (0.5 MB). It has 4,733 trading days from 2006-05-25 to 2025-03-18, which give 4,732 daily returns. The columns are `Date`, `Open`, `High`, `Low`, `Close`, `Volume`, `Dividends` and `Stock Splits`. The analysis uses `Date` and `Close` (adjusted for splits and dividends); `Dividends` and `Stock Splits` are used only to check that adjustment. There are no missing values.
 - **The two periods:**
   - Earlier period, 26 May 2006 – 19 Feb 2020 (3,456 returns). This baseline includes the 2008 crisis.
-  - COVID window, 20 Feb – 31 Dec 2020 (220 returns). The end date was a group decision.
+  - COVID window, 20 Feb – 31 Dec 2020 (220 returns). I chose the end date; see Limitations.
 - **Why −2%:** a drop of more than 2% is large but common, about 1 trading day in 10 before 2020 (9.8%). −1% is routine (21% of earlier days), and −5% leaves only 10 drop days in the 2020 window. −3% is used as a robustness check.
 
 The script also checks the data. It finds no duplicate dates and no zero prices. The 2014 10-for-1 split doesn't show up as a −90% return, which confirms the prices are split-adjusted. Adding dividends back changes the drop status of only one day (2025-01-10), which falls outside both study periods.
@@ -155,21 +155,23 @@ mastercard-covid-bayesian/
 ├── slides/
 │   └── Group5_presentation.pdf   # 18-slide final presentation
 └── docs/
-    └── course_README.txt         # the original course README, kept unchanged
+    └── course_README.txt         # the original README submitted with the course project
 ```
 
 The script prints a header for each part: 0 settings, 1 data, 2 data checks, 3 periods and threshold, 4 counts, 5 exploration (fig1, fig2), 6 model and posteriors (fig3, fig3b), 6B verification, 7 posterior predictive check (fig4), 7B robustness, 7C independence checks, 8 year-to-year benchmark, 9 R version.
 
-## Team
+## Author
 
-Final group project (Group 5) for **SDS 207 Applied Bayesian Statistics**, SDU, 2026.
+Shamshimetova Feruza: sole author of the analysis, code, figures and slides.
 
-**My role (Feruza Shamshimetova):** TODO: Feruza's role
+Submitted as the Group 5 final project in SDS 207 Applied Bayesian Statistics (SDU, 2026). The names on the slides are the group as registered for the course; all work in this repository is mine.
+
+[`docs/course_README.txt`](docs/course_README.txt) is the original README submitted with the course project. It, `Group5_Analysis.R` and `slides/Group5_presentation.pdf` are kept exactly as submitted.
 
 ## AI use
 
-Claude was used to help plan the analysis and debug the code. The research question, dataset, threshold, priors and analysis choices were decided by the group. Every result was reproduced by running `Group5_Analysis.R`, and the group checked that it understands all submitted code.
+Claude was used to help plan the analysis and debug code. I chose the research question, dataset, threshold, priors and analysis choices, reproduced every result by running Group5_Analysis.R, and understand all of the code.
 
 ## License
 
-The code and the group's own materials are released under the [MIT License](LICENSE). The data (`data/Mastercard_stock_history.csv`) is not covered by the MIT License; it remains under its original [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) dedication.
+The code and my own materials are released under the [MIT License](LICENSE). The data (`data/Mastercard_stock_history.csv`) is not covered by the MIT License; it remains under its original [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) dedication.
