@@ -1,0 +1,24 @@
+# R session files (saved workspace, command history with local paths, RStudio state)
+.RData
+.RDataTmp
+.Rhistory
+.Rproj.user/
+.Ruserdata
+
+# Plot file R writes when the script is run non-interactively (Rscript)
+Rplots.pdf
+
+# PNGs the script writes when save_figures <- TRUE (copies live in figures/)
+data/fig*.png
+
+# LibreOffice / Office lock files
+.~lock.*#
+~$*
+
+# Private or confidential material must never be committed
+*onfidential*
+*eamwork*comments*
+
+# OS
+.DS_Store
+Thumbs.db
