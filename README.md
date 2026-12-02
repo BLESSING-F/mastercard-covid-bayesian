@@ -6,42 +6,9 @@ I estimate how much the chance of a daily drop of more than 2% in Mastercard (NY
 ![Bayesian statistics](https://img.shields.io/badge/Bayesian%20statistics-Beta--Binomial-6f42c1)
 ![No packages](https://img.shields.io/badge/packages-base%20R%20only-lightgrey)
 
-## Main result
+## Question
 
-| Period | Drop days / trading days | Posterior of θ (main prior) | Mean | 95% credible interval |
-|---|---|---|---|---|
-| Earlier: 26 May 2006 – 19 Feb 2020 | 337 / 3,456 | Beta(338, 3,120) | 9.8% | 8.8% – 10.8% |
-| COVID window: 20 Feb – 31 Dec 2020 | 39 / 220 | Beta(40, 182) | 18.0% | 13.3% – 23.3% |
-
-For the rise δ = θ₂₀₂₀ − θ_earlier (main prior):
-
-| | Probability |
-|---|---|
-| P(δ > 0): 2020 had a higher drop chance at all | 0.9998 |
-| P(δ > 2 percentage points) | 0.995 |
-| **P(δ > 5 percentage points)** | **≈ 0.90** |
-| P(δ > 10 percentage points) | 0.25 |
-
-**In plain words:** in 2020 Mastercard had about **8 more drop days per 100 trading days** than before (95% interval: 3 to 14). That's roughly 21 extra drop days in a 252-day trading year.
-
-**What this does *not* show:** that COVID *caused* the drops (I compare periods, not causes), or how *deep* the drops were (only how often they happened). The higher risk also didn't last: from 2021 to 2025 the drop share fell to 7%.
-
-## Figures
-
-![Posterior densities of the daily drop probability](figures/fig3_posteriors.png)
-*Posterior of θ, the daily drop probability. The earlier period (blue) is narrow and sits near 0.10. Both 2020 posteriors lie clearly to the right; prior B (orange) pulls 2020 a little back toward the past.*
-
-![Share of drop days by year](figures/fig1_drop_share_by_year.png)
-*Share of trading days with a drop below −2%, by calendar year. 2020 (red) is the highest year since 2009. The dashed line is the 2006–2020 average. 2006 and 2025 are partial years.*
-
-![Daily returns 2006–2025](figures/fig2_daily_returns.png)
-*Daily returns. The red dashed line is the −2% threshold and the blue lines mark the 2020 window. Large swings return in 2020 for the first time since 2008–2011.*
-
-![Posterior of the rise delta](figures/fig3b_delta.png)
-*100,000 posterior draws of the rise δ (main prior). Almost no mass lies below 0 (dashed); about 90% lies above the 5-point line (red).*
-
-![Posterior predictive check of the busiest month](figures/fig4_ppc_busiest_month.png)
-*Posterior predictive check: drop days in the busiest month of the 2020 window, simulated from the model. The observed value (11 in March 2020, red) is in the far right tail; fewer than 1% of simulations reach it. See [Limitations](#limitations).*
+Did the chance of a big down day for Mastercard stock (a close more than 2% below the day before) rise during the 2020 COVID shock, compared with 2006–2020? And how sure can I be about the size of the rise?
 
 ## Data
 
@@ -55,7 +22,11 @@ For the rise δ = θ₂₀₂₀ − θ_earlier (main prior):
 
 The script also checks the data. It finds no duplicate dates and no zero prices. The 2014 10-for-1 split doesn't show up as a −90% return, which confirms the prices are split-adjusted. Adding dividends back changes the drop status of only one day (2025-01-10), which falls outside both study periods.
 
-## Model
+## Method
+
+**Why this model:** each trading day is a yes/no event (drop day or not), so the number of drop days follows a binomial distribution. With a Beta prior, the Bayesian posterior has an exact formula, so the answer needs no simulation sampler.
+
+**Terms:** θ (theta) is the chance that a trading day is a drop day. The *prior* is what I assume about θ before seeing the data; the *posterior* is the updated estimate after seeing it. A *95% credible interval* is the range that contains θ with 95% probability under the model.
 
 Each trading day is a yes/no trial: did the stock close more than 2% below the previous close? For each period, with k drop days out of n trading days:
 
@@ -73,6 +44,47 @@ The posterior is exact, so no sampler is needed. To get the rise δ = θ₂₀�
 - **Prior B, Beta(9.75, 90.25), check only:** an empirical-Bayes prior for 2020, centred on the earlier share (0.0975) with a strength of 100 pseudo-days. It uses the earlier data twice (once in the prior and once as the baseline), which pulls θ₂₀₂₀ toward θ_earlier. That's why it serves as a sensitivity check rather than the main result. With prior B: θ₂₀₂₀ mean 15.2% (11.5% – 19.4%), P(δ > 0) = 0.998, P(δ > 5 pts) = 0.58.
 
 **Assumptions:** trading days are independent, θ is constant within each period, and a −2% close-to-close move is a fair sign of a "bad day".
+
+## Main result
+
+**In plain words:** in 2020 Mastercard had about **8 more drop days per 100 trading days** than before (95% interval: 3 to 14). That's roughly 21 extra drop days in a 252-day trading year.
+
+**What this does *not* show:** that COVID *caused* the drops (I compare periods, not causes), or how *deep* the drops were (only how often they happened). The higher risk also didn't last: from 2021 to 2025 the drop share fell to 7%.
+
+![Posterior densities of the daily drop probability](figures/fig3_posteriors.png)
+*Posterior of θ, the daily drop probability. The earlier period (blue) is narrow and sits near 0.10. Both 2020 posteriors lie clearly to the right; prior B (orange) pulls 2020 a little back toward the past.*
+
+| Period | Drop days / trading days | Posterior of θ (main prior) | Mean | 95% credible interval |
+|---|---|---|---|---|
+| Earlier: 26 May 2006 – 19 Feb 2020 | 337 / 3,456 | Beta(338, 3,120) | 9.8% | 8.8% – 10.8% |
+| COVID window: 20 Feb – 31 Dec 2020 | 39 / 220 | Beta(40, 182) | 18.0% | 13.3% – 23.3% |
+
+For the rise δ = θ₂₀₂₀ − θ_earlier (main prior):
+
+| | Probability |
+|---|---|
+| P(δ > 0): 2020 had a higher drop chance at all | 0.9998 |
+| P(δ > 2 percentage points) | 0.995 |
+| **P(δ > 5 percentage points)** | **≈ 0.90** |
+| P(δ > 10 percentage points) | 0.25 |
+
+## What I learned
+
+Fitting the model was the easy part; checking it mattered more. The posterior predictive check showed that drop days cluster (11 of them in March 2020 alone), so my intervals are too narrow. I also learned that the answer depends on choices like the time window, so I report it together with robustness checks.
+
+## More figures
+
+![Share of drop days by year](figures/fig1_drop_share_by_year.png)
+*Share of trading days with a drop below −2%, by calendar year. 2020 (red) is the highest year since 2009. The dashed line is the 2006–2020 average. 2006 and 2025 are partial years.*
+
+![Daily returns 2006–2025](figures/fig2_daily_returns.png)
+*Daily returns. The red dashed line is the −2% threshold and the blue lines mark the 2020 window. Large swings return in 2020 for the first time since 2008–2011.*
+
+![Posterior of the rise delta](figures/fig3b_delta.png)
+*100,000 posterior draws of the rise δ (main prior). Almost no mass lies below 0 (dashed); about 90% lies above the 5-point line (red).*
+
+![Posterior predictive check of the busiest month](figures/fig4_ppc_busiest_month.png)
+*Posterior predictive check: drop days in the busiest month of the 2020 window, simulated from the model. The observed value (11 in March 2020, red) is in the far right tail; fewer than 1% of simulations reach it. See [Limitations](#limitations).*
 
 ## Verification and robustness
 
